@@ -5,7 +5,7 @@ title: Running documentation locally
 
 # Running documentation locally
 
-How to build and preview the `waste-regulator-components-fe` documentation site locally without installing Ruby or Jekyll.
+How to build and preview the WCE regulator components frontend documentation site locally without installing Ruby or Jekyll.
 
 ---
 
@@ -88,5 +88,5 @@ Or run the full test suite and coverage check with `npm test`.
 ## Related guides
 
 - [Contribution criteria](./contribution-criteria.md)
-- [Contributing guide](./contributing.md)
-- [waste-regulator-components-fe home](./index.md)
+- [Contributing and semantic commits](./contributing.md)
+- [WCE regulator components frontend home](./index.md)
