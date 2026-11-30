@@ -63,7 +63,7 @@
     "neostandard": "0.14.1",
     "nunjucks": "3.2.4",
     "prettier": "3.10.1",
-    "sass-embedded": "1.100.0",
+    "sass-embedded": "1.108.2",
     "stylelint": "16.26.1",
     "stylelint-config-gds": "2.0.0",
     "vite": "8.4.0",
