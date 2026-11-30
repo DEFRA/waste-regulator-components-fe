@@ -50,7 +50,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "cheerio": "1.2.0",
     "clipboard": "2.0.11",
-    "eslint": "9.39.4",
+    "eslint": "10.15.0",
     "git-cliff": "^2.14.2",
     "govuk-frontend": "6.3.0",
     "govuk-prototype-kit": "14.0.3",
