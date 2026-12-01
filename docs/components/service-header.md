@@ -34,5 +34,5 @@ Use this component directly below the [Header](./header.md) on every page. It es
 To import styles for this component individually:
 
 ```scss
-@use 'waste-regulator-components-fe/dist/wrc/components/service-header';
+@use '@defra/waste-regulator-components-fe/dist/wrc/components/service-header';
 ```

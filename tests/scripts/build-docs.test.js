@@ -119,25 +119,7 @@ describe('Documentation build and structure', () => {
     )
   })
 
-  test('resolveReleaseTag and writeDocsReleaseData fall back to package.json when no git tag exists', () => {
-    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrc-release-tag-'))
-    tempDirs.push(tempDir)
-
-    fs.writeFileSync(
-      path.join(tempDir, 'package.json'),
-      JSON.stringify({ version: '1.2.3' })
-    )
-
-    const releaseDataPath = path.join(tempDir, '_data/release.yml')
-    expect(resolveReleaseTag(tempDir)).toBe('v1.2.3')
-    expect(writeDocsReleaseData({ rootDir: tempDir, releaseDataPath })).toBe(
-      'v1.2.3'
-    )
-    expect(fs.readFileSync(releaseDataPath, 'utf8')).toBe('tag: v1.2.3\n')
-    expect(writeDocsReleaseData()).toBe(resolveReleaseTag())
-  })
-
-  test('resolveReleaseTag and writeDocsReleaseData prefer the latest git tag over package.json', () => {
+  test('resolveReleaseTag and writeDocsReleaseData prefer package.json version over git tags', () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrc-release-tag-'))
     tempDirs.push(tempDir)
 
@@ -153,8 +135,36 @@ describe('Documentation build and structure', () => {
 
     fs.writeFileSync(
       path.join(tempDir, 'package.json'),
-      JSON.stringify({ version: '0.1.0' })
+      JSON.stringify({ version: '1.2.3' })
     )
+
+    runGit(['commit', '--allow-empty', '-m', 'chore: release'])
+    runGit(['tag', 'v0.1.0'])
+
+    const releaseDataPath = path.join(tempDir, '_data/release.yml')
+    expect(resolveReleaseTag(tempDir)).toBe('v1.2.3')
+    expect(writeDocsReleaseData({ rootDir: tempDir, releaseDataPath })).toBe(
+      'v1.2.3'
+    )
+    expect(fs.readFileSync(releaseDataPath, 'utf8')).toBe('tag: v1.2.3\n')
+    expect(writeDocsReleaseData()).toBe(resolveReleaseTag())
+  })
+
+  test('resolveReleaseTag and writeDocsReleaseData fall back to the latest git tag when package.json has no version', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrc-release-tag-'))
+    tempDirs.push(tempDir)
+
+    const gitBin = resolveGitBinary()
+    const runGit = (args) =>
+      execFileSync(gitBin, args, { cwd: tempDir, stdio: 'ignore' })
+
+    runGit(['init', '-b', 'main'])
+    runGit(['config', 'user.name', 'Test User'])
+    runGit(['config', 'user.email', 'test@example.com'])
+    runGit(['config', 'commit.gpgsign', 'false'])
+    runGit(['config', 'tag.gpgsign', 'false'])
+
+    fs.writeFileSync(path.join(tempDir, 'package.json'), JSON.stringify({}))
 
     runGit(['commit', '--allow-empty', '-m', 'chore: release'])
     runGit(['tag', 'v2.3.4'])

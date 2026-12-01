@@ -160,9 +160,16 @@ describe('detect-bump script', () => {
       expect(readPackageVersion(dir)).toBe('0.0.0')
     })
 
-    test('reads package.json version and handles missing version field', () => {
+    test('reads package.json version and handles missing or blank version field', () => {
       const dir = trackTempDir(fs.mkdtempSync(path.join(os.tmpdir(), 'pkg-')))
       fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({}))
+      expect(readPackageVersion(dir)).toBe('0.0.0')
+      expect(resolveReleaseTag(dir)).toBe('v0.0.0')
+
+      fs.writeFileSync(
+        path.join(dir, 'package.json'),
+        JSON.stringify({ version: '   ' })
+      )
       expect(readPackageVersion(dir)).toBe('0.0.0')
       expect(resolveReleaseTag(dir)).toBe('v0.0.0')
 
@@ -187,6 +194,8 @@ describe('detect-bump script', () => {
       makeCommit(dir, 'fix: tidy padding')
 
       expect(getLatestTag(dir)).toBe('v0.1.0')
+      expect(resolveReleaseTag(dir)).toBe('v0.0.1')
+      fs.rmSync(path.join(dir, 'package.json'))
       expect(resolveReleaseTag(dir)).toBe('v0.1.0')
       expect(getCommitsSinceTag('v0.1.0', dir)).toEqual([
         'fix: tidy padding',

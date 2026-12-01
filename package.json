@@ -1,6 +1,6 @@
 {
-  "name": "waste-regulator-components-fe",
-  "version": "0.1.0",
+  "name": "@defra/waste-regulator-components-fe",
+  "version": "0.3.2",
   "description": "Reusable Nunjucks components, Sass stylesheets, and static assets for Defra internal services",
   "sass": "dist/index.scss",
   "type": "module",
@@ -39,6 +39,14 @@
   },
   "author": "Defra DDTS",
   "license": "OGL-UK-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DEFRA/waste-regulator-components-fe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DEFRA/waste-regulator-components-fe/issues"
+  },
+  "homepage": "https://defra.github.io/waste-regulator-components-fe/",
   "peerDependencies": {
     "govuk-frontend": "^6.0.0",
     "nunjucks": "^3.2.4"
@@ -53,7 +61,6 @@
     "eslint": "10.15.0",
     "git-cliff": "^2.14.2",
     "govuk-frontend": "6.3.0",
-    "govuk-prototype-kit": "14.0.3",
     "husky": "9.1.7",
     "iframe-resizer": "5.5.9",
     "js-yaml": "4.3.2",

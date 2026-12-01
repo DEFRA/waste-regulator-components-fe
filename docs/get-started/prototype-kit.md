@@ -5,7 +5,7 @@ title: Prototype installation
 
 # Prototype installation
 
-Install and use `waste-regulator-components-fe` as a plugin in a [GOV.UK Prototype Kit](https://prototype-kit.service.gov.uk/) v13+ prototype. If you are building a production Node.js service, follow [Production installation](./installation.md) instead.
+Install and use `@defra/waste-regulator-components-fe` as a plugin in a [GOV.UK Prototype Kit](https://prototype-kit.service.gov.uk/) v13+ prototype. If you are building a production Node.js service, follow [Production installation](./installation.md) instead.
 
 ---
 
@@ -19,10 +19,10 @@ Install and use `waste-regulator-components-fe` as a plugin in a [GOV.UK Prototy
 
 ## Install the package
 
-In your prototype directory, install `waste-regulator-components-fe` and make sure `govuk-frontend` v6 is installed:
+In your prototype directory, install `@defra/waste-regulator-components-fe` and make sure `govuk-frontend` v6 is installed:
 
 ```bash
-npm install govuk-frontend@^6.0.0 waste-regulator-components-fe
+npm install govuk-frontend@^6.0.0 @defra/waste-regulator-components-fe
 ```
 
 If you are installing directly from GitHub rather than the npm registry:
@@ -39,7 +39,7 @@ Restart the prototype server:
 npm run dev
 ```
 
-You should see **waste-regulator-components-fe** listed as an installed plugin at `http://localhost:3000/manage-prototype/plugins`.
+You should see **@defra/waste-regulator-components-fe** listed as an installed plugin at `http://localhost:3000/manage-prototype/plugins`.
 
 ---
 
@@ -48,7 +48,7 @@ You should see **waste-regulator-components-fe** listed as an installed plugin a
 Because the package ships a `govuk-prototype-kit.config.json` configuration file, the Prototype Kit automatically discovers and registers:
 
 - **Sass stylesheet**: `/dist/index.scss` (compiled alongside `govuk-frontend` without any manual `@use` or Sass load path changes)
-- **Static assets**: `/dist/wrc/assets` (served under `/plugin-assets/waste-regulator-components-fe/dist/wrc/assets/...`)
+- **Static assets**: `/dist/wrc/assets` (served under `/plugin-assets/%40defra%2Fwaste-regulator-components-fe/dist/wrc/assets/...`)
 - **Nunjucks search path**: `/dist` (enabling imports such as `wrc/components/header/macro.njk`)
 - **Nunjucks macros**: all 14 `wrc*` macros (`wrcHeader`, `wrcFooter`, `wrcServiceHeader`, `wrcCookieBanner`, `wrcHeading`, `wrcSearch`, `wrcSubnavigation`, `wrcTabsList`, `wrcSortingColumnHeader`, `wrcStatusTag`, `wrcSubmissionStatusTag`, `wrcOrganisationLink`, `wrcCsrfField`, `wrcGoogleAnalytics`)
 
@@ -67,9 +67,9 @@ Update `app/views/layouts/main.html` to apply the `defra-internal` body class an
 {% from "wrc/components/footer/macro.njk" import wrcFooter %}
 
 {% block headIcons %}
-  <link rel="icon" sizes="48x48" href="/plugin-assets/waste-regulator-components-fe/dist/wrc/assets/images/favicon.ico">
-  <link rel="icon" sizes="any" href="/plugin-assets/waste-regulator-components-fe/dist/wrc/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/plugin-assets/waste-regulator-components-fe/dist/wrc/assets/images/apple-touch-icon.png">
+  <link rel="icon" sizes="48x48" href="/plugin-assets/%40defra%2Fwaste-regulator-components-fe/dist/wrc/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/%40defra%2Fwaste-regulator-components-fe/dist/wrc/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/plugin-assets/%40defra%2Fwaste-regulator-components-fe/dist/wrc/assets/images/apple-touch-icon.png">
 {% endblock %}
 
 {% block header %}

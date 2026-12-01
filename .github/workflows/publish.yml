@@ -1,27 +1,36 @@
 name: Publish to npm
 
 on:
-  release:
-    types:
-      - published
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
-  contents: read
   id-token: write
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
     name: Test and Publish Package
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
           cache: npm
 
@@ -31,12 +40,46 @@ jobs:
       - name: Run unit tests and coverage
         run: npm test
 
-      - name: Sync package version with release tag
-        if: github.event_name == 'release'
-        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - name: Get package version
+        id: package-version
+        run: echo "version=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")" >> "$GITHUB_OUTPUT"
+
+      - name: Check if version exists on npm
+        id: check-version
+        env:
+          PACKAGE_VERSION: ${{ steps.package-version.outputs.version }}
+        run: |
+          if npm view "@defra/waste-regulator-components-fe@${PACKAGE_VERSION}" version 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        if: steps.check-version.outputs.exists == 'false'
+        run: npm publish --access public
 
+      - name: Create GitHub Release
+        if: steps.check-version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: v${{ steps.package-version.outputs.version }}
+        run: |
+          if IS_DRAFT=$(gh release view "$TAG_NAME" --json isDraft -q .isDraft 2>/dev/null); then
+            if [ "$IS_DRAFT" = "true" ]; then
+              ./scripts/generate-release-notes.sh --tag "$TAG_NAME" > release-notes.md
+              gh release edit "$TAG_NAME" \
+                --draft=false \
+                --title "$TAG_NAME" \
+                --notes-file release-notes.md \
+                --target "$GITHUB_SHA"
+            else
+              echo "GitHub Release ${TAG_NAME} already exists and is published; skipping."
+            fi
+          else
+            ./scripts/generate-release-notes.sh --tag "$TAG_NAME" > release-notes.md
+            gh release create "$TAG_NAME" \
+              --title "$TAG_NAME" \
+              --notes-file release-notes.md \
+              --target "$GITHUB_SHA"
+          fi

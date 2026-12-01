@@ -189,23 +189,33 @@ export function getCommitsSinceTag(tag, cwd = process.cwd()) {
   }
 }
 
+function readRawPackageVersion(cwd) {
+  const pkgPath = path.join(cwd, 'package.json')
+  if (!fs.existsSync(pkgPath)) {
+    return null
+  }
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
+  return typeof pkg.version === 'string' && pkg.version.trim()
+    ? pkg.version.trim()
+    : null
+}
+
 /**
  * Read the package version from package.json in cwd, defaulting to '0.0.0'.
  */
 export function readPackageVersion(cwd = process.cwd()) {
-  const pkgPath = path.join(cwd, 'package.json')
-  if (!fs.existsSync(pkgPath)) {
-    return '0.0.0'
-  }
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
-  return pkg.version || '0.0.0'
+  return readRawPackageVersion(cwd) ?? '0.0.0'
 }
 
 /**
- * Resolve the latest semantic version release tag (vX.Y.Z), falling back to package.json.
+ * Resolve the current version tag (vX.Y.Z) from package.json, falling back to the latest Git tag.
  */
 export function resolveReleaseTag(cwd = process.cwd()) {
-  return getLatestTag(cwd) ?? `v${readPackageVersion(cwd)}`
+  const packageVersion = readRawPackageVersion(cwd)
+  if (packageVersion) {
+    return `v${packageVersion.replace(/^v/, '')}`
+  }
+  return getLatestTag(cwd) ?? 'v0.0.0'
 }
 
 /**
