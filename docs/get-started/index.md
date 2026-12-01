@@ -14,7 +14,7 @@ Choose the installation path that matches your project — whether you are build
 Use this path when designing and testing a service with the GOV.UK Prototype Kit (v13+). The package registers its Sass stylesheet, static assets, and `wrc*` macros automatically as a plugin.
 
 - [**Prototype installation**](./prototype-kit.md)  
-  Install `waste-regulator-components-fe` as a GOV.UK Prototype Kit plugin, apply Defra chrome in your layout, and optionally customise typography or translation helpers.
+  Install `@defra/waste-regulator-components-fe` as a GOV.UK Prototype Kit plugin, apply Defra chrome in your layout, and optionally customise typography or translation helpers.
 
 ---
 
@@ -23,7 +23,7 @@ Use this path when designing and testing a service with the GOV.UK Prototype Kit
 Use this path when building a live or staging web application with Node.js, Nunjucks, and a Sass bundler (Vite or Webpack).
 
 1. [**Production installation**](./installation.md)  
-   Install `waste-regulator-components-fe` and `govuk-frontend` via npm and explore the package directory layout.
+   Install `@defra/waste-regulator-components-fe` and `govuk-frontend` via npm and explore the package directory layout.
 
 2. [**Project setup**](./project-setup.md)  
    Configure your Nunjucks view engine search paths, import the Sass stylesheets, and set up your asset build pipeline using Vite or Webpack.

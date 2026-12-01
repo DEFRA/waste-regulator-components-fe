@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -11,17 +10,27 @@ function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(rootDir, relativePath), 'utf8'))
 }
 
-function resolveKitCliPath() {
-  const kitDir = path.join(rootDir, 'node_modules/govuk-prototype-kit')
-  const kitPkg = JSON.parse(
-    fs.readFileSync(path.join(kitDir, 'package.json'), 'utf8')
-  )
-  const binEntry =
-    typeof kitPkg.bin === 'string'
-      ? kitPkg.bin
-      : kitPkg.bin['govuk-prototype-kit']
+const KNOWN_PLUGIN_CONFIG_KEYS = [
+  'assets',
+  'importNunjucksMacrosInto',
+  'nunjucksPaths',
+  'nunjucksMacros',
+  'nunjucksFilters',
+  'nunjucksFunctions',
+  'sass',
+  'scripts',
+  'stylesheets',
+  'templates',
+  'pluginDependencies',
+  'meta'
+]
 
-  return path.join(kitDir, binEntry)
+const KNOWN_META_URL_KEYS = ['documentation', 'releaseNotes', 'versionHistory']
+
+function assertPlainObject(value, label) {
+  expect(value, label).toBeTypeOf('object')
+  expect(value, label).not.toBeNull()
+  expect(Array.isArray(value), label).toBe(false)
 }
 
 function assertValidPrototypeCss(css) {
@@ -92,14 +101,51 @@ describe('GOV.UK Prototype Kit plugin configuration', () => {
     }
   })
 
-  test('passes govuk-prototype-kit validate-plugin', () => {
-    const output = execFileSync(
-      process.execPath,
-      [resolveKitCliPath(), 'validate-plugin'],
-      { cwd: rootDir, encoding: 'utf8' }
-    )
+  test('conforms to the GOV.UK Prototype Kit plugin config schema', () => {
+    const keys = Object.keys(config)
+    const nonMetaKeys = keys.filter((key) => key !== 'meta')
 
-    expect(output).toContain('The plugin config is valid.')
+    expect(nonMetaKeys.length).toBeGreaterThan(0)
+    for (const key of keys) {
+      expect(KNOWN_PLUGIN_CONFIG_KEYS).toContain(key)
+    }
+
+    if (config.meta !== undefined) {
+      assertPlainObject(config.meta, 'meta')
+      for (const key of Object.keys(config.meta)) {
+        expect(['urls', 'description']).toContain(key)
+      }
+      if (config.meta.description !== undefined) {
+        expect(config.meta.description).toBeTypeOf('string')
+      }
+      if (config.meta.urls !== undefined) {
+        assertPlainObject(config.meta.urls, 'meta.urls')
+        for (const [key, url] of Object.entries(config.meta.urls)) {
+          expect(KNOWN_META_URL_KEYS).toContain(key)
+          expect(url).toMatch(/^https?:\/\/[^/]+\.[^/]+/)
+        }
+      }
+    }
+
+    if (config.pluginDependencies !== undefined) {
+      for (const dependency of config.pluginDependencies) {
+        assertPlainObject(dependency, 'pluginDependencies[]')
+        expect(dependency.packageName).toBeTypeOf('string')
+        if (dependency.minVersion !== undefined) {
+          expect(dependency.minVersion).toBeTypeOf('string')
+        }
+        if (dependency.maxVersion !== undefined) {
+          expect(dependency.maxVersion).toBeTypeOf('string')
+        }
+      }
+    }
+
+    for (const { importFrom, macroName } of config.nunjucksMacros) {
+      expect(importFrom).toBeTypeOf('string')
+      expect(importFrom.length).toBeGreaterThan(0)
+      expect(macroName).toBeTypeOf('string')
+      expect(macroName.length).toBeGreaterThan(0)
+    }
   })
 
   test('every configured sass entry compiles in a Prototype Kit build', () => {

@@ -42,10 +42,10 @@ Ensure your prototype meets the prerequisites:
 - **GOV.UK Prototype Kit** (`>=13.0.0`)
 - **`govuk-frontend`** (`^6.0.0`)
 
-Install `waste-regulator-components-fe` alongside `govuk-frontend`:
+Install `@defra/waste-regulator-components-fe` alongside `govuk-frontend`:
 
 ```bash
-npm install govuk-frontend@^6.0.0 waste-regulator-components-fe
+npm install govuk-frontend@^6.0.0 @defra/waste-regulator-components-fe
 ```
 
 Restart `npm run dev` to load the plugin. Because `waste-regulator-components-fe` ships `govuk-prototype-kit.config.json`, the Prototype Kit automatically registers the Sass stylesheet (`/dist/index.scss`), static assets, `/dist` Nunjucks path, and all `wrc*` macros. See [Prototype installation](docs/get-started/prototype-kit.md) for layout setup and optional typography or i18n helper customisation.
@@ -59,10 +59,10 @@ Ensure your service meets the prerequisites:
 - **`nunjucks`** for server-side view templates
 - **`sass-embedded`** (or Dart Sass `>= 1.77.0`) for Sass compilation
 
-Install `waste-regulator-components-fe` alongside `govuk-frontend`:
+Install `@defra/waste-regulator-components-fe` alongside `govuk-frontend`:
 
 ```bash
-npm install govuk-frontend@^6.0.0 waste-regulator-components-fe
+npm install govuk-frontend@^6.0.0 @defra/waste-regulator-components-fe
 ```
 
 #### 1. Configure Nunjucks
@@ -76,7 +76,7 @@ import nunjucks from 'nunjucks'
 
 const require = createRequire(import.meta.url)
 const wrcPath = path.dirname(
-  require.resolve('waste-regulator-components-fe/package.json')
+  require.resolve('@defra/waste-regulator-components-fe/package.json')
 )
 const govukPath = path.dirname(require.resolve('govuk-frontend/package.json'))
 
@@ -90,18 +90,18 @@ const env = nunjucks.configure(
 
 #### 2. Import styles in Sass
 
-In your application's main Sass file, import GOV.UK Frontend followed by `waste-regulator-components-fe`:
+In your application's main Sass file, import GOV.UK Frontend followed by `@defra/waste-regulator-components-fe`:
 
 ```scss
 @use 'govuk-frontend';
-@use 'waste-regulator-components-fe/dist/wrc/index' as *;
+@use '@defra/waste-regulator-components-fe/dist/wrc/index' as *;
 ```
 
 Ensure your Sass compiler's `loadPaths` includes the directory containing `node_modules` (usually the project root `.`, or the workspace root in a monorepo) alongside `node_modules` so `govuk-frontend` forwards resolve cleanly.
 
 #### 3. Copy static assets
 
-Copy static images from `node_modules/waste-regulator-components-fe/dist/wrc/assets/images/` to your public directory (e.g. `/assets/images/`).
+Copy static images from `node_modules/@defra/waste-regulator-components-fe/dist/wrc/assets/images/` to your public directory (e.g. `/assets/images/`).
 
 For complete walkthroughs, see [Production installation](docs/get-started/installation.md), [Project setup](docs/get-started/project-setup.md), and the [Page template](docs/get-started/page-template.md).
 
@@ -110,7 +110,7 @@ For complete walkthroughs, see [Production installation](docs/get-started/instal
 The package includes `govuk-prototype-kit.config.json` and serves all component macros, stylesheets, and static assets out of `dist/`:
 
 ```text
-node_modules/waste-regulator-components-fe/
+node_modules/@defra/waste-regulator-components-fe/
 ├── govuk-prototype-kit.config.json
 └── dist/
     ├── index.scss

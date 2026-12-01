@@ -30,7 +30,7 @@ This runs `scripts/serve-docs.js`, which:
 
 1. Compiles `docs/assets/scss/docs.scss` into `docs/assets/css/docs.css` using the shared Defra/GOV.UK Sass configuration.
 2. Copies static images from `dist/wrc/assets/images/` into `docs/assets/images/`.
-3. Writes the current release version tag to `docs/_data/release.yml` (from the latest `vX.Y.Z` Git tag, falling back to `package.json`).
+3. Writes the current release version tag to `docs/_data/release.yml` (from `package.json`, falling back to the latest `vX.Y.Z` Git tag).
 4. Starts a local Hapi server intentionally bound to `localhost` only (`http://localhost:1999`) so the development preview is not exposed on other network interfaces.
 
 Markdown pages and `docs/_layouts/default.html` are read on each request, so changes to `.md` files or layouts appear after refreshing the browser. Changes to `docs/_config.yml`, `docs/_data/navigation.yml`, `docs/_data/release.yml`, SCSS files, or images require restarting `npm run docs:start` (or re-running `npm run docs:build` for CSS, images, and release data).

@@ -45,10 +45,11 @@ Once you are ready to build a component or code change, check that it meets the 
 ## Development workflow
 
 1. Fork or branch from `main`.
-2. Ensure JavaScript changes follow functional patterns, DRY, and KISS principles.
-3. Write unit tests in `tests/` covering all cases (maintaining 100% statement, branch, function, and line coverage).
-4. Update or add component and guide documentation under `docs/`.
-5. Verify checks locally before opening a pull request:
+2. Increment the `version` in `package.json` (and `package-lock.json`) before merging a pull request targeting `main` (enforced by `.github/workflows/check-pull-request.yml`).
+3. Ensure JavaScript changes follow functional patterns, DRY, and KISS principles.
+4. Write unit tests in `tests/` covering all cases (maintaining 100% statement, branch, function, and line coverage).
+5. Update or add component and guide documentation under `docs/`.
+6. Verify checks locally before opening a pull request:
 
 ```bash
 npm run format:check
@@ -97,6 +98,6 @@ npm run release-notes:next-version  # Print next semantic version tag
 
 ### CI release lifecycle
 
-1. **Pull request preview**: Opening or updating a PR targeting `main` runs `.github/workflows/pr-release-notes.yml`, posting and updating a preview comment with the calculated version bump and release notes.
-2. **Draft release on `main`**: Merging into `main` runs `.github/workflows/release.yml`, which creates or updates a Draft GitHub Release when a version bump is detected.
-3. **Publish to npm and redeploy docs**: Publishing the GitHub Release triggers `.github/workflows/publish.yml` (which syncs `package.json` with the release tag, runs `npm test`, and publishes the package to npm). Once that release workflow completes, `.github/workflows/pages.yml` runs on `main` via `workflow_run` to rebuild and deploy the documentation site with the new release version in the service navigation.
+1. **Pull request checks and release notes preview**: Opening or updating a PR targeting `main` runs `.github/workflows/check-pull-request.yml` (which checks formatting, linting, tests, security audit, and that `package.json` `version` has been incremented above `main`) and `.github/workflows/pr-release-notes.yml` (which posts and updates a preview comment with the suggested semantic version bump and release notes).
+2. **Publish to npm and create GitHub Release on `main`**: Merging into `main` runs `.github/workflows/publish.yml` on Node 24 using npm Trusted Publishing (OIDC). It runs `npm test`, checks whether `@defra/waste-regulator-components-fe@<version>` already exists on npm, and if not, publishes the package publicly and creates the `v<version>` GitHub Release with `git-cliff` release notes.
+3. **Redeploy documentation**: Merging changes under `docs/`, `dist/`, or `package.json` into `main` runs `.github/workflows/pages.yml`, rebuilding and deploying the documentation site with the matching `v<version>` from `package.json` in the service navigation.

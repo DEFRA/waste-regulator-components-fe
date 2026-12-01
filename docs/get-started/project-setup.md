@@ -5,13 +5,13 @@ title: Project setup
 
 # Project setup
 
-Configure your production Node.js project's Nunjucks view engine, Sass compiler, and asset bundler to use `waste-regulator-components-fe`. If you are using the GOV.UK Prototype Kit, these steps are handled automatically — see [Prototype installation](./prototype-kit.md).
+Configure your production Node.js project's Nunjucks view engine, Sass compiler, and asset bundler to use `@defra/waste-regulator-components-fe`. If you are using the GOV.UK Prototype Kit, these steps are handled automatically — see [Prototype installation](./prototype-kit.md).
 
 ---
 
 ## 1. Configure Nunjucks
 
-Add `node_modules/waste-regulator-components-fe/dist` to your Nunjucks template search paths alongside `govuk-frontend/dist`. This allows templates to import Defra components using namespaced paths matching GOV.UK Frontend (for example `{% from "wrc/components/header/macro.njk" import wrcHeader %}`).
+Add `node_modules/@defra/waste-regulator-components-fe/dist` to your Nunjucks template search paths alongside `govuk-frontend/dist`. This allows templates to import Defra components using namespaced paths matching GOV.UK Frontend (for example `{% from "wrc/components/header/macro.njk" import wrcHeader %}`).
 
 ```js
 // src/config/nunjucks/nunjucks.js
@@ -21,7 +21,7 @@ import nunjucks from 'nunjucks'
 const nunjucksEnvironment = nunjucks.configure(
   [
     'node_modules/govuk-frontend/dist',
-    'node_modules/waste-regulator-components-fe/dist',
+    'node_modules/@defra/waste-regulator-components-fe/dist',
     path.resolve(dirname, '../../server/common/templates'),
     path.resolve(dirname, '../../server/routes')
   ],
@@ -72,19 +72,19 @@ $defra-internal-link-hover: color.mix(
 You can optionally override any variable with a Sass `@use ... with (...)` clause when importing the package:
 
 ```scss
-@use 'waste-regulator-components-fe/dist/wrc/index' as * with (
+@use '@defra/waste-regulator-components-fe/dist/wrc/index' as * with (
   $defra-internal-brand: #00a33b
 );
 ```
 
 ### Import component styles in `application.scss`
 
-In your main `application.scss`, import the `waste-regulator-components-fe` component styles after `govuk-frontend`:
+In your main `application.scss`, import the `@defra/waste-regulator-components-fe` component styles after `govuk-frontend`:
 
 ```scss
 // src/client/stylesheets/application.scss
 @use 'govuk-frontend';
-@use 'waste-regulator-components-fe/dist/wrc/index' as *;
+@use '@defra/waste-regulator-components-fe/dist/wrc/index' as *;
 
 :root {
   --govuk-brand-colour: #00a33b;
@@ -96,10 +96,10 @@ In your main `application.scss`, import the `waste-regulator-components-fe` comp
 > If you only need specific components, you can import individual stylesheets instead:
 >
 > ```scss
-> @use 'waste-regulator-components-fe/dist/wrc/components/header';
-> @use 'waste-regulator-components-fe/dist/wrc/components/footer';
-> @use 'waste-regulator-components-fe/dist/wrc/components/cookie-banner';
-> @use 'waste-regulator-components-fe/dist/wrc/components/service-header';
+> @use '@defra/waste-regulator-components-fe/dist/wrc/components/header';
+> @use '@defra/waste-regulator-components-fe/dist/wrc/components/footer';
+> @use '@defra/waste-regulator-components-fe/dist/wrc/components/cookie-banner';
+> @use '@defra/waste-regulator-components-fe/dist/wrc/components/service-header';
 > ```
 
 ### Configure Sass compiler load paths
@@ -168,7 +168,7 @@ const govukAssets = path.join(
 )
 const defraAssets = path.join(
   dirname,
-  'node_modules/waste-regulator-components-fe/dist/wrc/assets'
+  'node_modules/@defra/waste-regulator-components-fe/dist/wrc/assets'
 )
 const dest = path.join(dirname, 'src/client/static/assets')
 

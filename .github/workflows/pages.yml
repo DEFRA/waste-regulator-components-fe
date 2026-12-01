@@ -12,15 +12,7 @@ on:
       - 'scripts/sass-config.js'
       - 'tests/helpers/**' # build-docs.js renders examples with nunjucksTestEnv
       - '.github/workflows/pages.yml'
-  # Runs on the default branch (main) after a release-triggered Publish to npm
-  # run completes so github-pages' main-only deployment policy passes without
-  # tag rules and docs still update if npm publishing fails.
-  # Must match the `name:` field in .github/workflows/publish.yml.
-  workflow_run:
-    workflows:
-      - Publish to npm
-    types:
-      - completed
+      - 'package.json'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +27,6 @@ concurrency:
 jobs:
   build:
     name: Build Jekyll Documentation
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'release'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -46,7 +37,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Build documentation assets

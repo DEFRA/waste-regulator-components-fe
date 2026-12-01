@@ -5,7 +5,7 @@ title: Production installation
 
 # Production installation
 
-Install `waste-regulator-components-fe` in a production Node.js service. If you are building a prototype, follow [Prototype installation](./prototype-kit.md) instead.
+Install `@defra/waste-regulator-components-fe` in a production Node.js service. If you are building a prototype, follow [Prototype installation](./prototype-kit.md) instead.
 
 ---
 
@@ -21,10 +21,10 @@ Before installing, make sure you have:
 
 ## Install with npm
 
-Install `waste-regulator-components-fe` alongside `govuk-frontend`:
+Install `@defra/waste-regulator-components-fe` alongside `govuk-frontend`:
 
 ```bash
-npm install govuk-frontend@^6.0.0 waste-regulator-components-fe
+npm install govuk-frontend@^6.0.0 @defra/waste-regulator-components-fe
 ```
 
 If you are installing directly from GitHub rather than the npm registry:
@@ -42,7 +42,7 @@ _(Append a release tag such as `#vX.Y.Z` or a branch name to pin a specific vers
 The package exports all Nunjucks macros, Sass stylesheets, and static assets under `dist/`, alongside `govuk-prototype-kit.config.json`:
 
 ```text
-node_modules/waste-regulator-components-fe/
+node_modules/@defra/waste-regulator-components-fe/
 ├── govuk-prototype-kit.config.json
 └── dist/
     ├── index.scss
