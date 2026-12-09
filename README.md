@@ -293,7 +293,7 @@ Before starting work on a new component, read our [Contribution criteria](docs/c
 
 ### Semantic commits and release notes
 
-Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's guide [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/):
+Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's guide [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/) and example repository [timabell/github-nuget-demo](https://github.com/timabell/github-nuget-demo):
 
 - **Commit prefixes**:
   - `feat:` — new features (`minor` bump)

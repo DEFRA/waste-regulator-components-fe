@@ -6,3 +6,8 @@
 .v3-compact-table tbody th {
   font-weight: normal;
 }
+
+.app-cases-table .govuk-table__header,
+.app-cases-table .govuk-table__cell {
+  vertical-align: middle;
+}

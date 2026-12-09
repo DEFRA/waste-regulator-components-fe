@@ -61,6 +61,49 @@ export function detectBump(commits) {
   }, 'none')
 }
 
+function parseSemver(value) {
+  if (typeof value !== 'string') {
+    return null
+  }
+  const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(value.trim())
+  return match ? match.slice(1).map(Number) : null
+}
+
+/**
+ * Compare two semantic version strings (-1, 0, or 1), or throw if either is invalid.
+ */
+export function compareSemver(a, b) {
+  const partsA = parseSemver(a)
+  const partsB = parseSemver(b)
+  if (!partsA || !partsB) {
+    throw new Error(`Invalid semantic version comparison: ${a} vs ${b}`)
+  }
+  for (let i = 0; i < partsA.length; i += 1) {
+    if (partsA[i] !== partsB[i]) {
+      return partsA[i] > partsB[i] ? 1 : -1
+    }
+  }
+  return 0
+}
+
+/**
+ * Return the highest normalised MAJOR.MINOR.PATCH string from a list, or null when none are valid.
+ */
+export function highestSemver(versions) {
+  let highest = null
+  for (const version of versions) {
+    const parts = parseSemver(version)
+    if (!parts) {
+      continue
+    }
+    const normalized = parts.join('.')
+    if (!highest || compareSemver(normalized, highest) > 0) {
+      highest = normalized
+    }
+  }
+  return highest
+}
+
 /**
  * Calculate the next semantic version string given the current version and bump level.
  */
@@ -69,15 +112,13 @@ export function calculateNextVersion(currentVersion, bump) {
     return null
   }
 
-  const match =
-    typeof currentVersion === 'string' &&
-    currentVersion.trim().match(/^v?(\d+)\.(\d+)\.(\d+)$/)
+  const parts = parseSemver(currentVersion)
 
-  if (!match) {
+  if (!parts) {
     throw new Error(`Invalid semantic version: ${currentVersion}`)
   }
 
-  const [major, minor, patch] = match.slice(1).map(Number)
+  const [major, minor, patch] = parts
 
   const calculators = {
     major: () => `${major + 1}.0.0`,
@@ -208,14 +249,10 @@ export function readPackageVersion(cwd = process.cwd()) {
 }
 
 /**
- * Resolve the current version tag (vX.Y.Z) from package.json, falling back to the latest Git tag.
+ * Resolve the latest semantic version release tag (vX.Y.Z), falling back to package.json.
  */
 export function resolveReleaseTag(cwd = process.cwd()) {
-  const packageVersion = readRawPackageVersion(cwd)
-  if (packageVersion) {
-    return `v${packageVersion.replace(/^v/, '')}`
-  }
-  return getLatestTag(cwd) ?? 'v0.0.0'
+  return getLatestTag(cwd) ?? `v${readPackageVersion(cwd)}`
 }
 
 /**
@@ -224,10 +261,12 @@ export function resolveReleaseTag(cwd = process.cwd()) {
 export function runCli(argv = process.argv.slice(2), options = {}) {
   const cwd = options.cwd || process.cwd()
   const stdout = options.stdout || process.stdout
+  const minVersionIdx = argv.indexOf('--min-version')
+  const minVersion = minVersionIdx !== -1 ? argv[minVersionIdx + 1] : null
   const latestTag = getLatestTag(cwd)
-  const currentVersion = latestTag
-    ? latestTag.replace(/^v/, '')
-    : readPackageVersion(cwd)
+  const currentVersion =
+    highestSemver([latestTag, readRawPackageVersion(cwd), minVersion]) ??
+    '0.0.0'
   const commits = getCommitsSinceTag(latestTag, cwd)
   const bump = detectBump(commits)
   const next = calculateNextVersion(currentVersion, bump)

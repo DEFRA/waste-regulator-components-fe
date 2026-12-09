@@ -41,14 +41,22 @@ jobs:
       - name: Run unit tests and coverage
         run: npm test
 
-      - name: Get package version
-        id: package-version
-        run: echo "version=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")" >> "$GITHUB_OUTPUT"
+      - name: Determine next version
+        id: version
+        run: |
+          NPM_VERSION=$(npm view @defra/waste-regulator-components-fe version 2>/dev/null || echo "")
+          BUMP=$(node scripts/detect-bump.js --bump --min-version "$NPM_VERSION")
+          NEXT_TAG=$(node scripts/detect-bump.js --next-version --min-version "$NPM_VERSION")
+          NEXT_VERSION=${NEXT_TAG#v}
+          echo "bump=${BUMP}" >> "$GITHUB_OUTPUT"
+          echo "tag=${NEXT_TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${NEXT_VERSION}" >> "$GITHUB_OUTPUT"
 
-      - name: Check if version exists on npm
+      - name: Check if next version already exists on npm
         id: check-version
+        if: steps.version.outputs.bump != 'none' && steps.version.outputs.version != ''
         env:
-          PACKAGE_VERSION: ${{ steps.package-version.outputs.version }}
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           if npm view "@defra/waste-regulator-components-fe@${PACKAGE_VERSION}" version 2>/dev/null; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
@@ -56,26 +64,11 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fail if published package files changed on an existing version
-        if: github.event_name == 'push' && steps.check-version.outputs.exists == 'true'
+      - name: Increment package version
+        if: steps.check-version.outputs.exists == 'false'
         env:
-          PACKAGE_VERSION: ${{ steps.package-version.outputs.version }}
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
-        run: |
-          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            BEFORE_SHA=$(git rev-parse "${AFTER_SHA}^" 2>/dev/null || echo "")
-          fi
-          if [ -z "$BEFORE_SHA" ]; then
-            echo "No parent commit available to compare; skipping unpublished-change check."
-            exit 0
-          fi
-          CHANGED=$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- dist govuk-prototype-kit.config.json)
-          if [ -n "$CHANGED" ]; then
-            echo "::error::Version ${PACKAGE_VERSION} is already published on npm, but this push modified published package files:"
-            echo "$CHANGED"
-            exit 1
-          fi
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+        run: npm version "$PACKAGE_VERSION" --no-git-tag-version --allow-same-version
 
       - name: Publish to npm
         if: steps.check-version.outputs.exists == 'false'
@@ -85,7 +78,7 @@ jobs:
         if: steps.check-version.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG_NAME: v${{ steps.package-version.outputs.version }}
+          TAG_NAME: ${{ steps.version.outputs.tag }}
         run: |
           if IS_DRAFT=$(gh release view "$TAG_NAME" --json isDraft -q .isDraft 2>/dev/null); then
             if [ "$IS_DRAFT" = "true" ]; then
