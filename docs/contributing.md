@@ -67,7 +67,7 @@ See the [Running documentation locally](./running-locally.md) guide for prerequi
 
 ## Semantic commits and automated release notes
 
-Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's article [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/).
+Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's article [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/) and example repository [timabell/github-nuget-demo](https://github.com/timabell/github-nuget-demo).
 
 ### Commit message prefixes
 
