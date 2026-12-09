@@ -7,10 +7,12 @@ import { vi } from 'vitest'
 
 import {
   calculateNextVersion,
+  compareSemver,
   detectBump,
   detectCommitBump,
   getCommitsSinceTag,
   getLatestTag,
+  highestSemver,
   readPackageVersion,
   execShellScript,
   resolveGitBinary,
@@ -151,6 +153,36 @@ describe('detect-bump script', () => {
     })
   })
 
+  describe('compareSemver and highestSemver', () => {
+    test('compares major, minor, patch, and equal versions including v-prefix', () => {
+      expect(compareSemver('2.0.0', '1.9.9')).toBe(1)
+      expect(compareSemver('1.9.9', '2.0.0')).toBe(-1)
+      expect(compareSemver('1.3.0', '1.2.9')).toBe(1)
+      expect(compareSemver('1.2.9', '1.3.0')).toBe(-1)
+      expect(compareSemver('1.2.4', '1.2.3')).toBe(1)
+      expect(compareSemver('1.2.3', '1.2.4')).toBe(-1)
+      expect(compareSemver('v1.2.3', '1.2.3')).toBe(0)
+    })
+
+    test('throws when either version is invalid', () => {
+      expect(() => compareSemver('invalid', '1.0.0')).toThrow(
+        'Invalid semantic version comparison'
+      )
+      expect(() => compareSemver('1.0.0', null)).toThrow(
+        'Invalid semantic version comparison'
+      )
+    })
+
+    test('returns highest normalised version or null when none are valid', () => {
+      expect(highestSemver(['v0.3.2', '0.3.4', '0.3.3', null, 'bad'])).toBe(
+        '0.3.4'
+      )
+      expect(highestSemver(['0.4.0', '0.3.9'])).toBe('0.4.0')
+      expect(highestSemver([null, '', 'invalid'])).toBeNull()
+      expect(highestSemver([])).toBeNull()
+    })
+  })
+
   describe('git and package helpers', () => {
     test('handles empty git repo without commits or tags', () => {
       const dir = trackTempDir(initTempGitRepo())
@@ -194,7 +226,7 @@ describe('detect-bump script', () => {
       makeCommit(dir, 'fix: tidy padding')
 
       expect(getLatestTag(dir)).toBe('v0.1.0')
-      expect(resolveReleaseTag(dir)).toBe('v0.0.1')
+      expect(resolveReleaseTag(dir)).toBe('v0.1.0')
       fs.rmSync(path.join(dir, 'package.json'))
       expect(resolveReleaseTag(dir)).toBe('v0.1.0')
       expect(getCommitsSinceTag('v0.1.0', dir)).toEqual([
@@ -380,6 +412,40 @@ describe('detect-bump script', () => {
       expect(nextOut.read()).toBe('')
       expect(result).toEqual({
         currentVersion: '1.2.3',
+        bump: 'none',
+        nextVersion: null
+      })
+    })
+
+    test('respects --min-version over lower git tags and package.json', () => {
+      const dir = trackTempDir(initTempGitRepo())
+      fs.writeFileSync(
+        path.join(dir, 'package.json'),
+        JSON.stringify({ version: '0.3.4' })
+      )
+      makeCommit(dir, 'chore: baseline')
+      execFileSync(gitBin, ['tag', 'v0.3.2'], { cwd: dir, stdio: 'ignore' })
+      makeCommit(dir, 'fix: bump version baseline')
+
+      const nextOut = createBufferStdout()
+      const result = runCli(['--next-version', '--min-version', '0.3.5'], {
+        cwd: dir,
+        stdout: nextOut.stream
+      })
+      expect(nextOut.read()).toBe('v0.3.6\n')
+      expect(result).toEqual({
+        currentVersion: '0.3.5',
+        bump: 'patch',
+        nextVersion: 'v0.3.6'
+      })
+    })
+
+    test('falls back to 0.0.0 when no tag, package.json, or min-version exist', () => {
+      const dir = trackTempDir(initTempGitRepo())
+      const jsonOut = createBufferStdout()
+      const result = runCli([], { cwd: dir, stdout: jsonOut.stream })
+      expect(result).toEqual({
+        currentVersion: '0.0.0',
         bump: 'none',
         nextVersion: null
       })

@@ -45,11 +45,10 @@ Once you are ready to build a component or code change, check that it meets the 
 ## Development workflow
 
 1. Fork or branch from `main`.
-2. Increment the `version` in `package.json` (and `package-lock.json`) before merging a pull request targeting `main` (enforced by `.github/workflows/check-pull-request.yml`).
-3. Ensure JavaScript changes follow functional patterns, DRY, and KISS principles.
-4. Write unit tests in `tests/` covering all cases (maintaining 100% statement, branch, function, and line coverage).
-5. Update or add component and guide documentation under `docs/`.
-6. Verify checks locally before opening a pull request:
+2. Ensure JavaScript changes follow functional patterns, DRY, and KISS principles.
+3. Write unit tests in `tests/` covering all cases (maintaining 100% statement, branch, function, and line coverage).
+4. Update or add component and guide documentation under `docs/`.
+5. Verify checks locally before opening a pull request:
 
 ```bash
 npm run format:check
@@ -68,7 +67,7 @@ See the [Running documentation locally](./running-locally.md) guide for prerequi
 
 ## Semantic commits and automated release notes
 
-Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's article [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/).
+Release notes and semantic version bumps are automated from [Conventional Commits](https://www.conventionalcommits.org/) using `git-cliff` (`cliff.toml`), based on Tim Abell's article [Automatic release notes with semantic commits and git-cliff](https://0x5.uk/2026/03/12/automatic-release-notes-with-semantic-commits-and-git-cliff/) and example repository [timabell/github-nuget-demo](https://github.com/timabell/github-nuget-demo).
 
 ### Commit message prefixes
 
@@ -98,6 +97,6 @@ npm run release-notes:next-version  # Print next semantic version tag
 
 ### CI release lifecycle
 
-1. **Pull request checks and release notes preview**: Opening or updating a PR targeting `main` runs `.github/workflows/check-pull-request.yml` (which checks formatting, linting, tests, security audit, and that `package.json` `version` has been incremented above `main`) and `.github/workflows/pr-release-notes.yml` (which posts and updates a preview comment with the suggested semantic version bump and release notes).
-2. **Publish to npm and create GitHub Release on `main`**: Merging into `main` runs `.github/workflows/publish.yml` on Node 24 using npm Trusted Publishing (OIDC). It runs `npm test`, checks whether `@defra/waste-regulator-components-fe@<version>` already exists on npm, and if not, publishes the package publicly and creates the `v<version>` GitHub Release with `git-cliff` release notes.
-3. **Redeploy documentation**: Merging changes under `docs/`, `dist/`, or `package.json` into `main` runs `.github/workflows/pages.yml`, rebuilding and deploying the documentation site with the matching `v<version>` from `package.json` in the service navigation.
+1. **Pull request checks and release notes preview**: Opening or updating a PR targeting `main` runs `.github/workflows/check-pull-request.yml` (formatting, linting, tests, and security audit) and `.github/workflows/pr-release-notes.yml` (which posts and updates a preview comment with the calculated semantic version bump and release notes).
+2. **Automatic version increment, publish to npm, and GitHub Release on `main`**: Merging into `main` runs `.github/workflows/publish.yml` on Node 24 using npm Trusted Publishing (OIDC). It calculates the next semantic version from Conventional Commits via `scripts/detect-bump.js` (above the latest `vX.Y.Z` Git tag, `package.json`, and published npm version), skips publishing on `docs:`/`chore:`-only merges (`bump: none`), increments `package.json` in the CI runner, publishes `@defra/waste-regulator-components-fe@<version>` publicly to npm, and creates the `v<version>` GitHub Release with `git-cliff` release notes.
+3. **Redeploy documentation**: Once a `push`-triggered `Publish to npm` run succeeds, `.github/workflows/pages.yml` runs on `main` via `workflow_run` to rebuild and deploy the documentation site with the new `vX.Y.Z` Git tag displayed in the service navigation header.

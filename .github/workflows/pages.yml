@@ -13,6 +13,14 @@ on:
       - 'tests/helpers/**' # build-docs.js renders examples with nunjucksTestEnv
       - '.github/workflows/pages.yml'
       - 'package.json'
+  # Redeploys docs on main after a push-triggered Publish to npm run succeeds
+  # so the service navigation picks up the newly created vX.Y.Z Git tag.
+  # Must match the `name:` field in .github/workflows/publish.yml.
+  workflow_run:
+    workflows:
+      - Publish to npm
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -27,6 +35,7 @@ concurrency:
 jobs:
   build:
     name: Build Jekyll Documentation
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
