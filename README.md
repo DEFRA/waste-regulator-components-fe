@@ -212,7 +212,7 @@ The following components are provided in `dist/wrc/components/`:
 | [**Organisation link**](docs/components/organisation-link.md)         | Contextual navigation link for organisation summaries and certificates                     | `wrcOrganisationLink`                    |
 | [**Button group**](docs/components/button-group.md)                   | Aligns `<form>` submit buttons inline inside `.govuk-button-group`                         | CSS (`_index.scss`)                      |
 | [**Scrollable pane**](docs/components/moj-scrollable-pane.md)         | Enables normal text wrapping inside `.moj-scrollable-pane` tables                          | CSS (`_index.scss`)                      |
-| [**Notification banner**](docs/components/notification-banner.md)     | Adds `.wrc-notification-banner--cancelled` modifier styling                                | CSS (`_index.scss`)                      |
+| [**Notification banner**](docs/components/notification-banner.md)     | Keeps GDS banner colours, adds a `--cancelled` modifier                                    | CSS (`_index.scss`)                      |
 | [**Tab panel**](docs/components/tab-panel.md)                         | Provides `.v3-compact-table` compact table styling and normal `tbody th` weight            | CSS (`_index.scss`)                      |
 
 Browse the full [Components directory](docs/components/index.md) for individual component guidance, macro arguments, and HTML output examples.

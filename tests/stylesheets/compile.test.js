@@ -27,6 +27,9 @@ describe('Component stylesheets', () => {
     expect(result.css).toContain('.govuk-button-group > form')
     expect(result.css).toContain('.moj-scrollable-pane .govuk-table__header')
     expect(result.css).toContain('.wrc-notification-banner--cancelled')
+    expect(result.css).toMatch(
+      /\.govuk-notification-banner \{\s*--govuk-brand-colour: #1d70b8;/
+    )
     expect(result.css).toContain('.moj-sub-navigation__list')
     expect(result.css).toContain('.moj-sub-navigation__item')
     expect(result.css).toContain('.moj-sub-navigation__link[aria-current=page]')

@@ -1,9 +1,14 @@
 @use "../../vendor/govuk-frontend" as *;
 
-// Mirrors govuk-notification-banner--success: only the banner chrome colour changes.
-// GOV.UK Design System has no cancelled variant — default is blue Important,
-// success is green — so this uses legacy GOV.UK dark grey (#505A5F).
 @include govuk-exports("wrc/component/notification-banner") {
+  // Services set --govuk-brand-colour to Defra green, which GOV.UK Frontend
+  // uses for banners. Reset it here so the default banner stays GDS blue.
+  .govuk-notification-banner {
+    --govuk-brand-colour: #{govuk-colour("blue")};
+  }
+
+  // GOV.UK Design System has no cancelled variant, so this uses
+  // legacy GOV.UK dark grey (#505A5F).
   .wrc-notification-banner--cancelled {
     border-color: #505a5f;
     background-color: #505a5f;

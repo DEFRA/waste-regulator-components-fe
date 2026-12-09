@@ -70,7 +70,7 @@ examples/
 | **Organisation link**     | `wrcOrganisationLink`                    | Dynamic links targeting organisation overviews or specific compliance documents.               |
 | **Button group**          | CSS (`_index.scss`)                      | Inline `<form>` button alignment inside `.govuk-button-group`.                                 |
 | **Scrollable pane**       | CSS (`_index.scss`)                      | Table wrapping inside `.moj-scrollable-pane` around the organisations table.                   |
-| **Notification banner**   | CSS (`_index.scss`)                      | Cancelled status modifier `.wrc-notification-banner--cancelled`.                               |
+| **Notification banner**   | CSS (`_index.scss`)                      | GDS blue default banner, plus the `--cancelled` modifier.                                      |
 | **Tab panel**             | CSS (`_index.scss`)                      | Compact `.v3-compact-table` table sizing and normal row header weight.                         |
 
 ---

@@ -1,6 +1,15 @@
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 
 {{ govukNotificationBanner({
+  html: '<p class="govuk-notification-banner__heading">The submission deadline is 31 March.</p>'
+}) }}
+
+{{ govukNotificationBanner({
+  type: "success",
+  html: '<p class="govuk-notification-banner__heading">The certificate has been issued.</p>'
+}) }}
+
+{{ govukNotificationBanner({
   titleText: "Cancelled",
   classes: "wrc-notification-banner--cancelled",
   html: '<p class="govuk-notification-banner__heading">This certificate has been cancelled.</p>'
