@@ -48,7 +48,7 @@ It is built on [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/)
 | [**Organisation link**](./components/organisation-link.md)         | Link to an organisation's summary or compliance document          | `wrcOrganisationLink`                    |
 | [**Button group**](./components/button-group.md)                   | Lines up form buttons in a row                                    | CSS (`_index.scss`)                      |
 | [**Scrollable pane**](./components/moj-scrollable-pane.md)         | Lets text wrap in scrollable tables                               | CSS (`_index.scss`)                      |
-| [**Notification banner**](./components/notification-banner.md)     | Adds a style for cancelled items                                  | CSS (`_index.scss`)                      |
+| [**Notification banner**](./components/notification-banner.md)     | Keeps banners in GDS colours, adds a cancelled style              | CSS (`_index.scss`)                      |
 | [**Tab panel**](./components/tab-panel.md)                         | Compact tables inside tabs                                        | CSS (`_index.scss`)                      |
 
 [Browse all components &rarr;](./components/index.md)

@@ -75,7 +75,7 @@ Components are reusable user interface elements designed specifically for WCE in
   Allows table headers and cells inside `.moj-scrollable-pane` to wrap text normally.
 
 - [**Notification banner**](./notification-banner.md)  
-  Adds the `.wrc-notification-banner--cancelled` dark grey modifier variant for GOV.UK notification banners.
+  Keeps GOV.UK notification banners in GDS colours and adds the `.wrc-notification-banner--cancelled` dark grey variant.
 
 - [**Tab panel**](./tab-panel.md)  
   Provides compact `16px` table styling (`.v3-compact-table`) and normal-weight `tbody th` headers.

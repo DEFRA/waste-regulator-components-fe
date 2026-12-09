@@ -1,6 +1,6 @@
 {
   "name": "@defra/waste-regulator-components-fe",
-  "version": "0.3.4",
+  "version": "0.0.0-git-local",
   "description": "Reusable Nunjucks components, Sass stylesheets, and static assets for Defra internal services",
   "sass": "dist/index.scss",
   "type": "module",
