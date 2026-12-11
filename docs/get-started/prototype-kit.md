@@ -43,6 +43,23 @@ You should see **@defra/waste-regulator-components-fe** listed as an installed p
 
 ---
 
+## Updating to the latest version
+
+1. Inspect the latest release metadata and publish timestamp on npm:
+
+   ```bash
+   npm view @defra/waste-regulator-components-fe
+   ```
+
+2. Check the `published` field alongside `dist-tags.latest`. If your repository enforces a `min-age=7` check (minimum package release age), make sure that `published` is greater than 6 days old before updating.
+3. Install the version shown under `dist-tags.latest` and restart the prototype server (`npm run dev`):
+
+   ```bash
+   npm install @defra/waste-regulator-components-fe@<dist-tags.latest>
+   ```
+
+---
+
 ## What the Prototype Kit loads automatically
 
 Because the package ships a `govuk-prototype-kit.config.json` configuration file, the Prototype Kit automatically discovers and registers:

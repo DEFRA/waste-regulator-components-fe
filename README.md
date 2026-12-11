@@ -105,6 +105,21 @@ Copy static images from `node_modules/@defra/waste-regulator-components-fe/dist/
 
 For complete walkthroughs, see [Production installation](docs/get-started/installation.md), [Project setup](docs/get-started/project-setup.md), and the [Page template](docs/get-started/page-template.md).
 
+### Updating to the latest version
+
+1. Inspect the latest release metadata and publish timestamp on npm:
+
+   ```bash
+   npm view @defra/waste-regulator-components-fe
+   ```
+
+2. Check the `published` field alongside `dist-tags.latest`. If your repository enforces a `min-age=7` check, make sure that `published` is greater than 6 days old before updating.
+3. Install the version shown under `dist-tags.latest`:
+
+   ```bash
+   npm install @defra/waste-regulator-components-fe@<dist-tags.latest>
+   ```
+
 ### Package layout
 
 The package includes `govuk-prototype-kit.config.json` and serves all component macros, stylesheets, and static assets out of `dist/`:

@@ -35,4 +35,5 @@ Use this path when building a live or staging web application with Node.js, Nunj
 
 ## Upgrading
 
-If your production project is already using local copies of WCE internal components, see the [Project setup guide](./project-setup.md) for how to replace relative component imports with package imports.
+- To update an existing `@defra/waste-regulator-components-fe` installation to a newer npm release, follow [Updating to the latest version](./installation.md#updating-to-the-latest-version).
+- If your production project is already using local copies of WCE internal components, see the [Project setup guide](./project-setup.md) for how to replace relative component imports with package imports.
