@@ -37,6 +37,23 @@ _(Append a release tag such as `#vX.Y.Z` or a branch name to pin a specific vers
 
 ---
 
+## Updating to the latest version
+
+1. Inspect the latest release metadata and publish timestamp on npm:
+
+   ```bash
+   npm view @defra/waste-regulator-components-fe
+   ```
+
+2. Check the `published` field alongside `dist-tags.latest`. If your repository enforces a `min-age=7` check (minimum package release age), make sure that `published` is greater than 6 days old before updating.
+3. Install the version shown under `dist-tags.latest`:
+
+   ```bash
+   npm install @defra/waste-regulator-components-fe@<dist-tags.latest>
+   ```
+
+---
+
 ## Package structure
 
 The package exports all Nunjucks macros, Sass stylesheets, and static assets under `dist/`, alongside `govuk-prototype-kit.config.json`:
