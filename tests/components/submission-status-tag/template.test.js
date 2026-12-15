@@ -44,4 +44,28 @@ describe('Submission Status Tag Component', () => {
     expect(tag.hasClass('govuk-tag--green')).toBe(true)
     expect(tag.text().trim()).toBe('Wedi derbyn')
   })
+
+  test('Should render at the default size when fontSize is not provided', () => {
+    const $ = renderComponent('submission-status-tag', {
+      status: 'Pending',
+      locale: 'en'
+    })
+
+    expect($('strong.govuk-tag').attr('class')).toBe(
+      'govuk-tag govuk-tag--blue'
+    )
+  })
+
+  test.each(['Accepted', 'Custom status'])(
+    'Should apply the fontSize class to a %s tag',
+    (status) => {
+      const $ = renderComponent('submission-status-tag', {
+        status,
+        locale: 'en',
+        fontSize: 'govuk-!-font-size-16'
+      })
+
+      expect($('strong.govuk-tag').hasClass('govuk-!-font-size-16')).toBe(true)
+    }
+  )
 })
