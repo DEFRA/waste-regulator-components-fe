@@ -4,8 +4,9 @@
   'Cancelled': { colour: 'yellow', key: 'cancelled' },
   'Not submitted': { colour: 'grey', key: 'notSubmitted' }
 }[params.status] %}
+{%- set fontSizeClass = ' ' ~ params.fontSize if params.fontSize else '' -%}
 {%- if submissionStatusTag -%}
-  <strong class="govuk-tag govuk-tag--{{ submissionStatusTag.colour }}">{{ t(params.locale, 'certificatesOfCompliance.common.submissionStatus.' ~ submissionStatusTag.key) }}</strong>
+  <strong class="govuk-tag govuk-tag--{{ submissionStatusTag.colour }}{{ fontSizeClass }}">{{ t(params.locale, 'certificatesOfCompliance.common.submissionStatus.' ~ submissionStatusTag.key) }}</strong>
 {%- else -%}
-  <strong class="govuk-tag govuk-tag--blue">{{ params.status }}</strong>
+  <strong class="govuk-tag govuk-tag--blue{{ fontSizeClass }}">{{ params.status }}</strong>
 {%- endif -%}
