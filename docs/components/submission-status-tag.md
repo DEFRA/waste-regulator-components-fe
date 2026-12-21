@@ -29,7 +29,8 @@ Use this component in summary cards, workflow histories, and data tables to indi
 
 ## Macro options
 
-| Name     | Type     | Default     | Description                                                                               |
-| -------- | -------- | ----------- | ----------------------------------------------------------------------------------------- |
-| `status` | `string` | `undefined` | The status name (`"Pending"`, `"Accepted"`, `"Cancelled"`, `"Not submitted"`, or custom). |
-| `locale` | `string` | `"en"`      | Locale code (`"en"` or `"cy"`) for translating standard status strings.                   |
+| Name       | Type     | Default     | Description                                                                                                                |
+| ---------- | -------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `status`   | `string` | `undefined` | The status name (`"Pending"`, `"Accepted"`, `"Cancelled"`, `"Not submitted"`, or custom).                                  |
+| `locale`   | `string` | `"en"`      | Locale code (`"en"` or `"cy"`) for translating standard status strings.                                                    |
+| `fontSize` | `string` | `undefined` | Font size class added to the tag, such as `"govuk-!-font-size-16"` for a compact tag in tables. Omit for the default size. |
