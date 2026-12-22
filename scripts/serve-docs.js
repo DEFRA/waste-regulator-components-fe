@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Hapi from '@hapi/hapi'
 import Inert from '@hapi/inert'
-import yaml from 'js-yaml'
+import * as yaml from 'js-yaml'
 import { Liquid } from 'liquidjs'
 import { marked } from 'marked'
 
@@ -133,9 +133,10 @@ export function loadSiteContext(docsDir) {
   const releasePath = path.join(docsDir, '_data/release.yml')
   const siteConfig = yaml.load(fs.readFileSync(configPath, 'utf8'))
   const navigation = yaml.load(fs.readFileSync(navPath, 'utf8'))
-  const release = fs.existsSync(releasePath)
-    ? (yaml.load(fs.readFileSync(releasePath, 'utf8')) ?? {})
-    : {}
+  const releaseContent = fs.existsSync(releasePath)
+    ? fs.readFileSync(releasePath, 'utf8').trim()
+    : ''
+  const release = releaseContent ? yaml.load(releaseContent) : {}
   const examplesPath = path.join(docsDir, '_data/examples.json')
   const examples = fs.existsSync(examplesPath)
     ? JSON.parse(fs.readFileSync(examplesPath, 'utf8'))
